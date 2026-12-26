@@ -1,0 +1,7 @@
+<decoder name="goldfish-admin">
+  <program_name>^admin$</program_name>
+</decoder>
+
+<decoder name="goldfish-idor">
+  <program_name>^idor$</program_name>
+</decoder>

@@ -1,0 +1,27 @@
+<group name="local,syslog,sshd,">
+  <!-- 金鱼缸靶场自定义规则 -->
+
+  <rule id="100100" level="5">
+    <if_sid>31101</if_sid>
+    <id>^401$</id>
+    <description>金鱼缸：登录失败（HTTP 401）</description>
+  </rule>
+
+  <rule id="100101" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_source_ip />
+    <description>金鱼缸：疑似暴力破解登录（60 秒内 5 次 401）</description>
+  </rule>
+
+  <rule id="100102" level="10">
+    <decoded_as>goldfish-admin</decoded_as>
+    <match>role=user</match>
+    <description>金鱼缸：普通用户访问管理员后台（疑似垂直越权）</description>
+  </rule>
+
+  <rule id="100105" level="12">
+    <decoded_as>goldfish-idor</decoded_as>
+    <match>idor_detected</match>
+    <description>金鱼缸：检测到水平越权操作（跨用户修改/删除数据）</description>
+  </rule>
+</group>
